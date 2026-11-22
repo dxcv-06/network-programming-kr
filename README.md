@@ -234,6 +234,17 @@ curl -u admin:admin123 http://localhost:8000/items
 docker stop kr && docker rm kr
 ```
 
+Результат перевірки (образ `network-programming-kr`, 189 МБ):
+
+```
+$ curl http://localhost:8000/health
+{"status":"ok"}
+$ curl -u admin:admin123 http://localhost:8000/items
+[{"id":1,"name":"Laptop","price":32000.0,"color":"silver","weight":1.6},{"id":2,"name":"Mouse","price":650.0,"color":"black","weight":0.1},{"id":3,"name":"Monitor","price":8900.0,"color":"black","weight":4.2}]
+$ curl -o /dev/null -w "%{http_code}" http://localhost:8000/items
+401
+```
+
 Щоб дані каталогу зберігалися між перезапусками контейнера, можна підключити volume:
 
 ```
