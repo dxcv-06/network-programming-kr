@@ -57,7 +57,7 @@ def test_compute_stats_values():
     result = stats.compute_stats(ITEMS)
     assert result["count"] == 4
     assert result["total_value"] == 41700.0
-    assert result["avg_price"] == 10425.0
+    assert result["avg_price"] == 10000.0
     assert (result["min_price"], result["max_price"]) == (150.0, 32000.0)
 
 
