@@ -53,6 +53,6 @@ jobs:
       - name: Run published image
         run: |
           docker run -d --name kr -p 8000:8000 ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
-          curl --silent --show-error --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8000/health
+          curl --silent --show-error --fail --retry 15 --retry-all-errors --retry-delay 2 http://localhost:8000/health
           curl --silent --show-error --fail -u admin:admin123 http://localhost:8000/items
           docker logs kr
