@@ -13,7 +13,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app.py auth.py database.py nbu.py ./
+COPY app.py auth.py database.py nbu.py stats.py ./
 
 EXPOSE 8000
 
