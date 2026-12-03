@@ -7,6 +7,7 @@ from flask import Flask, jsonify, request
 
 import database
 import nbu
+import stats
 from auth import requires_auth
 
 app = Flask(__name__)
@@ -136,6 +137,22 @@ def delete_items():
     conn.commit()
     conn.close()
     return jsonify({"deleted": count})
+
+
+@app.route("/items/stats", methods=["GET"])
+@requires_auth
+def items_stats():
+    """Статистика каталогу з необов'язковими фільтрами ?color=&min_price=&max_price=."""
+    try:
+        min_price = stats.parse_price(request.args.get("min_price"), "min_price")
+        max_price = stats.parse_price(request.args.get("max_price"), "max_price")
+        conn = database.get_db()
+        items = database.all_items(conn)
+        conn.close()
+        selected = stats.filter_items(items, request.args.get("color"), min_price, max_price)
+    except stats.StatsError as exc:
+        return error(str(exc), 400)
+    return jsonify(stats.compute_stats(selected))
 
 
 @app.route("/items/<int:item_id>", methods=["GET"])
